@@ -22,7 +22,7 @@ public:
                     }
                     else st.pop();
                 }
-                if(destroyed == false) st.push(asteroids[i]);
+                if( destroyed == false) st.push(asteroids[i]);
             }
         }
          while(!st.empty()){
