@@ -1,17 +1,24 @@
 class Solution {
 public:
-  double myPow(double x, int n) {
-        long long N= n;
-        if(N< 0) {
-            x= 1.0/x;
-            n= N*(-1);
+    double myPow(double x, int n) {
+        long long power = n;
+        long double base= x;
+        if (power < 0) {
+            base = 1.0 / base;
+            power = -power;
         }
-         return fastPow(x, N);
-    }
-    double fastPow(double x, long long n){
-        if(n== 0) return 1;
-        double half= fastPow(x, n/2);
-       if(n%2 == 0) return half*half;
-       else return x*half*half;
+
+        double ans = 1.0;
+
+        while (power > 0) {
+            if (power & 1) {
+                ans *= base;
+            }
+
+            base *= base;
+            power >>= 1;
+        }
+
+        return ans;
     }
 };
